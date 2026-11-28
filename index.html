@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Calculate your Body Mass Index (BMI) instantly using your height and weight. Check your BMI category with our free, simple, and responsive BMI calculator."
+    />
+    <meta name="robots" content="index, follow" />
+    <meta name="author" content="BMI Calculator" />
+    <meta name="theme-color" content="#0f172a" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Free BMI Calculator" />
+    <meta
+      property="og:description"
+      content="Calculate your BMI instantly with a free online BMI calculator. Enter your height and weight to check your BMI category."
+    />
+
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Free BMI Calculator" />
+    <meta
+      name="twitter:description"
+      content="Calculate your Body Mass Index quickly and easily with our free BMI calculator."
+    />
+    <title>BMI - calculator</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div class="calculator-container">
+      <div class="calculator-card">
+        <h1>BMI Calculator</h1>
+        <p>Check your body mass Index</p>
+
+        <div class="input-group">
+          <label for="height">Height (Cm)</label>
+          <input type="number" id="height" required placeholder="e.g  160" />
+        </div>
+        <div class="input-group">
+          <label for="weight">Weight (Kg)</label>
+          <input type="number" id="weight" required placeholder="e.g  62" />
+        </div>
+
+        <button id="calculateBtn">Calculate BMI</button>
+
+        <div class="result-container">
+          <div id="resultValue">--</div>
+
+          <div class="result-category" id="bmiCategory">Enter your details</div>
+        </div>
+
+        <div class="bmi-scale">
+          <div class="scale-item-underweight">
+            Underweight <span>18.5</span>
+          </div>
+          <div class="scale-item-normal">normal <span>18.5 - 24.9</span></div>
+          <div class="scale-item-overweight">
+            overweight <span>25 - 29.9</span>
+          </div>
+          <div class="scale-item-obese">obese <span>30+</span></div>
+        </div>
+      </div>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>

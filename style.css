@@ -1,0 +1,357 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap");
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --primary: #6366f1;
+  --primary-dark: #4f46e5;
+  --text: #ffffff;
+  --muted: #64748b;
+  --glass-border: rgba(255, 255, 255, 0.65);
+}
+
+body {
+  font-family: "Inter", sans-serif;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 30px 16px;
+  color: var(--text);
+  background: linear-gradient(135deg, #dbeafe, #947fff, #dbeafe);
+  background-attachment: fixed;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Background glow effects */
+
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  width: 320px;
+  height: 320px;
+  border-radius: 50%;
+  filter: blur(100px);
+  opacity: 0.65;
+  z-index: -1;
+  pointer-events: none;
+}
+
+body::before {
+  background: #818cf8;
+  top: -100px;
+  left: -100px;
+}
+
+body::after {
+  background: #38bdf8;
+  bottom: -100px;
+  right: -100px;
+}
+
+.calculator-container {
+  width: 100%;
+  max-width: 480px;
+}
+
+/* Glass card */
+
+.calculator-card {
+  background: rgb(9, 1, 77);
+  border: 1px solid var(--glass-border);
+  border-radius: 30px;
+  padding: 34px;
+  box-shadow:
+    0 25px 60px rgba(31, 38, 135, 0.15),
+    inset 0 1px 1px rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(25px);
+  -webkit-backdrop-filter: blur(25px);
+  transition: box-shadow 0.3s ease;
+}
+
+.calculator-card:hover {
+  box-shadow:
+    0 30px 70px rgba(31, 38, 135, 0.2),
+    inset 0 1px 1px rgba(255, 255, 255, 0.8);
+}
+
+/* Heading */
+
+h1 {
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -1px;
+  text-align: center;
+  margin-bottom: 10px;
+  color: #ffffff;
+}
+
+.calculator-car > p {
+  font-size: 14px;
+  color: var(--muted);
+  text-align: center;
+  line-height: 1.6;
+  margin-bottom: 30px;
+}
+
+/* Inputs */
+
+.input-group {
+  margin-bottom: 20px;
+}
+
+label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 10px;
+  color: #7c7e80;
+}
+
+input {
+  width: 100%;
+  height: 56px;
+  padding: 0 18px;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 15px;
+  outline: none;
+  background: rgba(255, 255, 255, 0.35);
+  box-shadow:
+    inset 0 2px 5px rgba(255, 255, 255, 0.25),
+    0 4px 15px rgba(148, 163, 184, 0.05);
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+  transition: all 0.25s ease;
+}
+
+input::placeholder {
+  color: #94a3b8;
+  font-weight: 400;
+}
+
+input:hover {
+  background: rgba(255, 255, 255, 0.5);
+  border-color: rgba(255, 255, 255, 1);
+}
+
+input:focus {
+  background: rgba(255, 255, 255, 0.75);
+  border-color: rgba(99, 102, 241, 0.5);
+  box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.12);
+}
+
+/* Remove number arrows */
+
+input::-webkit-inner-spin-button,
+input::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type="number"] {
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+
+/* Button */
+
+#calculateBtn {
+  width: 100%;
+  height: 56px;
+  margin-top: 5px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 15px;
+  background: linear-gradient(135deg, #818cf8, #6366f1, #4f46e5);
+  color: #fff;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow:
+    0 10px 25px rgba(99, 102, 241, 0.3),
+    inset 0 1px 1px rgba(255, 255, 255, 0.35);
+  transition: all 0.25s ease;
+}
+
+#calculateBtn:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 15px 30px rgba(99, 102, 241, 0.4),
+    inset 0 1px 1px rgba(255, 255, 255, 0.4);
+}
+
+#calculateBtn:active {
+  transform: scale(0.98);
+}
+
+#calculateBtn:focus-visible {
+  outline: 3px solid rgba(99, 102, 241, 0.35);
+  outline-offset: 4px;
+}
+
+/* Result */
+
+.result-container {
+  margin-top: 26px;
+  padding: 25px 20px;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.5),
+    0 8px 25px rgba(148, 163, 184, 0.08);
+  text-align: center;
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+}
+
+.result-container::before {
+  content: "YOUR BMI";
+  display: block;
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+#resultValue {
+  font-size: clamp(42px, 10vw, 64px);
+  font-weight: 800;
+  letter-spacing: -2px;
+  color: var(--primary);
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+  transition: color 0.3s ease;
+}
+
+.result-category {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 8px 16px;
+  border-radius: 30px;
+  background: rgba(224, 231, 255, 0.65);
+  color: #4338ca;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* BMI Scale */
+
+.bmi-scale {
+  margin-top: 25px;
+  display: flex;
+  gap: 8px;
+}
+
+.scale-item-underweight,
+.scale-item-normal,
+.scale-item-overweight,
+.scale-item-obese {
+  flex: 1;
+  min-width: 0;
+  padding: 12px 5px;
+  border-radius: 13px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  text-align: center;
+  font-size: 11px;
+  font-weight: 700;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.4);
+  transition: transform 0.2s ease;
+}
+
+.scale-item-underweight:hover,
+.scale-item-normal:hover,
+.scale-item-overweight:hover,
+.scale-item-obese:hover {
+  transform: translateY(-3px);
+}
+
+.scale-item-underweight {
+  background: rgba(219, 234, 254, 0.55);
+  color: #2563eb;
+}
+
+.scale-item-normal {
+  background: rgba(209, 250, 229, 0.55);
+  color: #059669;
+}
+
+.scale-item-overweight {
+  background: rgba(254, 243, 199, 0.55);
+  color: #d97706;
+}
+
+.scale-item-obese {
+  background: rgba(254, 226, 226, 0.55);
+  color: #dc2626;
+}
+
+.bmi-scale span {
+  font-size: 10px;
+  font-weight: 600;
+  opacity: 0.8;
+  white-space: nowrap;
+}
+
+/* Responsive */
+
+@media (max-width: 480px) {
+  body {
+    padding: 20px 12px;
+  }
+
+  .calculator-car {
+    padding: 26px 20px;
+    border-radius: 25px;
+  }
+
+  h1 {
+    font-size: 25px;
+  }
+
+  input,
+  #calculateBtn {
+    height: 54px;
+  }
+
+  .bmi-scale {
+    gap: 5px;
+  }
+
+  .scale-item-underweight,
+  .scale-item-normal,
+  .scale-item-overweight,
+  .scale-item-obese {
+    padding: 10px 3px;
+    font-size: 10px;
+  }
+
+  .bmi-scale span {
+    font-size: 9px;
+  }
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
